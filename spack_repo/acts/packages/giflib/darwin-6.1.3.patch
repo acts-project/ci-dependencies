@@ -1,0 +1,31 @@
+--- a/Makefile
++++ b/Makefile
+@@ -102,6 +102,7 @@
+ LIBGIFSO        = libgif.$(SOEXTENSION)
+ LIBGIFSOMAJOR   = libgif.$(LIBMAJOR).$(SOEXTENSION)
+ LIBGIFSOVER	= libgif.$(LIBVER).$(SOEXTENSION)
+-LIBUTILSO	= libutil.$(SOEXTENSION)
++# The tools use libutil.a. The shared utility library is never installed.
++LIBUTILSO	=
+ LIBUTILSOMAJOR	= libutil.$(LIBMAJOR).$(SOEXTENSION)
+ endif
+@@ -124,6 +125,6 @@
+ $(LIBGIFSO): $(OBJECTS) $(HEADERS)
+ ifeq ($(UNAME), Darwin)
+-	$(CC) $(CFLAGS) -dynamiclib -current_version $(LIBVER) $(OBJECTS) -o $(LIBGIFSO)
++	$(CC) $(CFLAGS) -dynamiclib -install_name @rpath/$(LIBGIFSOMAJOR) -current_version $(LIBVER) $(OBJECTS) -o $(LIBGIFSO)
+ else
+ 	$(CC) $(CFLAGS) $(CPPFLAGS) -shared $(LDFLAGS) -Wl,-soname -Wl,$(LIBGIFSOMAJOR) -o $(LIBGIFSO) $(OBJECTS)
+ endif
+--- a/tests/makefile
++++ b/tests/makefile
+@@ -107,7 +107,7 @@
+ giffix-rebuild:
+ 	@echo "Rebuilding giffix test."
+-	@head --bytes=-20 <$(PICS)/treescap.gif | $(UTILS)/giffix 2>/dev/null | $(UTILS)/gifbuild -d >giffixed.ico
++	@head -c $$(( $$(wc -c <$(PICS)/treescap.gif) - 20 )) <$(PICS)/treescap.gif | $(UTILS)/giffix 2>/dev/null | $(UTILS)/gifbuild -d >giffixed.ico
+ giffix-regress:
+-	@head --bytes=-20 <$(PICS)/treescap.gif | $(UTILS)/giffix 2>/dev/null | $(UTILS)/gifbuild -d | ./tapdiffer "giffix: Testing giffix behavior" giffixed.ico
++	@head -c $$(( $$(wc -c <$(PICS)/treescap.gif) - 20 )) <$(PICS)/treescap.gif | $(UTILS)/giffix 2>/dev/null | $(UTILS)/gifbuild -d | ./tapdiffer "giffix: Testing giffix behavior" giffixed.ico
+
+ gifinto-regress:
