@@ -33,6 +33,11 @@ jobs:
            compiler: "apple-clang@17.0.0"
            default: true
 
+         - os: xcode-27
+           xcode: "27.1"
+           compiler: "apple-clang@21.0.0"
+           default: true
+
     uses: ./.github/workflows/build_one.yml
     with:
       os: ${{ matrix.os }}
