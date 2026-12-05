@@ -7,7 +7,7 @@ spack:
     - eigen@5.0.1
     - intel-tbb@2023.2.0
     - nlohmann-json@3.12.0
-    - podio@1.9
+    - podio@1.10
     - root@6.40.04 -aqua -opengl -cxxmodules
     - dd4hep@1.38 +xercesc +edm4hep +hepmc3
     - geomodel@6.33.0 +geomodelg4
