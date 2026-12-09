@@ -100,6 +100,7 @@ jobs:
 
 
       - name: Run spack build (container)
+        id: build_container
         if: "${{ inputs.image != '' }}"
         env:
           COMPILER: ${{ inputs.compiler }}
@@ -130,6 +131,7 @@ jobs:
             /src/spack_build.sh
 
       - name: Run spack build (host)
+        id: build_host
         if: "${{ inputs.image == '' }}"
         env:
           COMPILER: ${{ inputs.compiler }}
@@ -211,6 +213,7 @@ jobs:
       - name: Push spack cache (container)
         if: "inputs.image != '' && !cancelled()"
         env:
+          PUSH_OPTION: ${{ steps.build_container.outcome == 'failure' && '--allow-missing' || '' }}
           IMAGE: ${{ inputs.image }}
           GH_OCI_USER: ${{ github.actor }}
           GH_OCI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -226,17 +229,18 @@ jobs:
             -e "BASE_IMAGE=${BASE_IMAGE}" \
             -w /build \
             "$IMAGE" \
-            /src/spack_push.sh
+            /src/spack_push.sh ${PUSH_OPTION:+"$PUSH_OPTION"}
 
       - name: Push spack cache (host)
         if: "inputs.image == '' && !cancelled()"
         env:
+          PUSH_OPTION: ${{ steps.build_host.outcome == 'failure' && '--allow-missing' || '' }}
           GH_OCI_USER: "${{ github.actor }}"
           GH_OCI_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: |
           export SPACK_ROOT=$(spack location -r)
           pushd build
-          ../spack_push.sh
+          ../spack_push.sh ${PUSH_OPTION:+"$PUSH_OPTION"}
           popd
 
   build_docker:

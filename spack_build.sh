@@ -110,6 +110,11 @@ fi
 # run so stale entries (e.g. an old packages:all:require) don't accumulate
 # across reused build directories — matching CI, which always starts fresh.
 cp "$SCRIPT_DIR"/spack.yaml ./spack.yaml
+# Both Docker steps mount the Spack checkout at /spack. Keep the store on
+# that mount so the push step sees the installs and OCI layers contain /spack.
+if [[ "$SPACK_ROOT" == /spack ]]; then
+  spack -e . config add "config:install_tree:root:/spack/opt/spack"
+fi
 # spack -e . mirror set --autopush acts-spack-buildcache
 end_section
 
@@ -220,7 +225,8 @@ if [ -n "${SKIP_INSTALL:-}" ]; then
   echo "+ SKIP_INSTALL set: environment created and concretized; skipping 'spack install'."
 else
   echo "+ Spack build"
-  args="--no-check-signature --show-log-on-error --concurrent-packages 8"
+  # The buildcache push includes build dependencies, even for cache hits.
+  args="--include-build-deps --no-check-signature --show-log-on-error --concurrent-packages 8"
   if [ -n "${FAIL_FAST:-}" ]; then
     args="$args --fail-fast"
   fi
