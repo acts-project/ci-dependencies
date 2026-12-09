@@ -225,7 +225,8 @@ if [ -n "${SKIP_INSTALL:-}" ]; then
   echo "+ SKIP_INSTALL set: environment created and concretized; skipping 'spack install'."
 else
   echo "+ Spack build"
-  args="--no-check-signature --show-log-on-error --concurrent-packages 8"
+  # The buildcache push includes build dependencies, even for cache hits.
+  args="--include-build-deps --no-check-signature --show-log-on-error --concurrent-packages 8"
   if [ -n "${FAIL_FAST:-}" ]; then
     args="$args --fail-fast"
   fi
