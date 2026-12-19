@@ -2,14 +2,14 @@ spack:
   specs:
     - boost@1.90.0 +program_options +test +json +graph +filesystem +process
     - cmake@4.5.1
-    - ccache@4.12
+    - ccache@4.14.4
     - edm4hep@1.3.1
     - eigen@5.0.1
     - intel-tbb@2023.2.0
     - nlohmann-json@3.12.0
-    - podio@1.9
+    - podio@1.10
     - root@6.40.04 -aqua -opengl -cxxmodules
-    - dd4hep@1.38 +xercesc +edm4hep +hepmc3
+    - dd4hep@1.39.1 +xercesc +edm4hep +hepmc3
     - geomodel@6.33.0 +geomodelg4
     - python@3.14 # no-auto-update: py-cython and py-scikit-build-core require Python <=3.14
     - py-pybind11 @3.1.0
@@ -28,7 +28,7 @@ spack:
     - ninja
 
     - pythia8@8.317 -hepmc +hepmc3
-    - geant4@11.4.3 -data
+    - geant4@11.5.0 -data
     - fastjet@3.5.3 plugins=cxx
 
     - onnxruntime-bin@1.24.4
