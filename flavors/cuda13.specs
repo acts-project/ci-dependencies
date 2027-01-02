@@ -10,7 +10,7 @@ cuda@13.4.2
 
 # cuDNN for ONNX Runtime's CUDA execution provider (linked, not bundled). The
 # `-13` suffix ties depends_on to cuda@13, unifying with the toolkit above.
-cudnn@9.21.0.82-13
+cudnn@9.29.0.40-13
 
 # TensorRT, for ACTS' Gnn plugin (deserializes prebuilt .engine files). Not in
 # upstream Spack; spack_repo/acts/packages/tensorrt unpacks NVIDIA's debs.
